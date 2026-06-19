@@ -1,0 +1,187 @@
+# 🌸 Iris Flower Classification using K-Nearest Neighbors (KNN)
+
+## 📌 Overview
+
+This project demonstrates a complete Machine Learning workflow using the famous Iris Dataset. The goal is to classify iris flowers into one of three species based on their physical measurements using the K-Nearest Neighbors (KNN) algorithm.
+
+The project covers data loading, exploration, visualization, model training, prediction, and evaluation using Scikit-Learn.
+
+---
+
+## 🎯 Objective
+
+- Understand the Machine Learning workflow.
+- Explore and analyze the Iris dataset.
+- Train a K-Nearest Neighbors (KNN) classifier.
+- Predict flower species based on measurements.
+- Evaluate model performance using test data.
+
+---
+
+## 📊 Dataset Information
+
+The Iris dataset contains **150 flower samples** divided into **3 species**:
+
+- Iris Setosa
+- Iris Versicolor
+- Iris Virginica
+
+### Features
+
+- Sepal Length (cm)
+- Sepal Width (cm)
+- Petal Length (cm)
+- Petal Width (cm)
+
+### Target
+
+Flower Species:
+- Setosa
+- Versicolor
+- Virginica
+
+---
+
+## 🛠️ Technologies Used
+
+- Python
+- NumPy
+- Pandas
+- Matplotlib
+- Scikit-Learn
+- Google Colab / Jupyter Notebook
+
+---
+
+## 📂 Project Workflow
+
+### 1. Load Dataset
+
+```python
+from sklearn.datasets import load_iris
+
+iris_dataset = load_iris()
+```
+
+### 2. Explore Dataset
+
+```python
+print(iris_dataset.keys())
+print(iris_dataset.feature_names)
+print(iris_dataset.target_names)
+print(iris_dataset.data.shape)
+```
+
+### 3. Create DataFrame
+
+```python
+import pandas as pd
+
+iris_dataframe = pd.DataFrame(
+    iris_dataset.data,
+    columns=iris_dataset.feature_names
+)
+```
+
+### 4. Visualize Data
+
+```python
+from pandas.plotting import scatter_matrix
+
+scatter_matrix(iris_dataframe)
+```
+
+### 5. Split Dataset
+
+```python
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    iris_dataset.data,
+    iris_dataset.target,
+    random_state=0
+)
+```
+
+### 6. Train KNN Model
+
+```python
+from sklearn.neighbors import KNeighborsClassifier
+
+knn = KNeighborsClassifier(n_neighbors=1)
+knn.fit(X_train, y_train)
+```
+
+### 7. Make Predictions
+
+```python
+import numpy as np
+
+X_new = np.array([[5, 2.9, 1, 0.2]])
+
+prediction = knn.predict(X_new)
+```
+
+### 8. Evaluate Model
+
+```python
+print(knn.score(X_test, y_test))
+```
+
+---
+
+## 📈 Results
+
+- Algorithm Used: **K-Nearest Neighbors (KNN)**
+- Number of Neighbors (K): **1**
+- Model Accuracy: **97.37%**
+
+The model successfully classified most of the unseen test samples with high accuracy.
+
+---
+
+## 🚀 Key Learning Outcomes
+
+- Understanding datasets and features.
+- Data exploration using Pandas.
+- Data visualization using scatter matrices.
+- Training and testing Machine Learning models.
+- Using KNN for classification problems.
+- Evaluating model performance.
+
+---
+
+## 📷 Sample Prediction
+
+Input:
+
+```python
+[[5, 2.9, 1, 0.2]]
+```
+
+Predicted Output:
+
+```python
+Setosa
+```
+
+---
+
+## 📚 Future Improvements
+
+- Experiment with different values of K.
+- Compare KNN with Logistic Regression and Decision Trees.
+- Perform hyperparameter tuning.
+- Apply the workflow to larger real-world datasets.
+
+---
+
+## 👩‍💻 Author
+
+**Ramsha Shaik**  
+B.Tech (Computer Science & Engineering)  
+Machine Learning & AI Enthusiast
+
+---
+
+## ⭐ If you found this project useful, consider giving it a star!
